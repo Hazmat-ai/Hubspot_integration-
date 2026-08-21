@@ -1,0 +1,53 @@
+doctype html
+html(lang="en")
+  head
+    title= title
+    meta(name="viewport" content="width=device-width, initial-scale=1")
+    meta(name="description" content="Video Game Characters — HubSpot Practicum Homepage")
+    link(rel="stylesheet" href="/css/style.css")
+    link(rel="preconnect" href="https://fonts.googleapis.com")
+    link(rel="preconnect" href="https://fonts.gstatic.com" crossorigin)
+    link(href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet")
+
+  body
+    .page-wrapper
+      header.site-header
+        .header-inner
+          .header-brand
+            span.header-icon 🎮
+            h1.header-title Video Game Characters
+          .header-subtitle HubSpot Custom Object Practicum
+
+      main.main-content
+        .actions-bar
+          a.btn.btn-primary(href="/update-cobj") ✚ Add to this table
+
+        if characters && characters.length > 0
+          .table-wrapper
+            table.data-table
+              thead
+                tr
+                  th #
+                  th Name
+                  th Game
+                  th Special Ability
+                  th HubSpot ID
+              tbody
+                each char, index in characters
+                  tr
+                    td.row-num= index + 1
+                    td.name-cell= char.properties.name || '—'
+                    td= char.properties.game || '—'
+                    td= char.properties.special_ability || '—'
+                    td.id-cell= char.id
+        else
+          .empty-state
+            .empty-icon 🕹️
+            p.empty-title No characters yet!
+            p.empty-sub
+              | Click 
+              a(href="/update-cobj") Add to this table
+              |  to create your first record.
+
+      footer.site-footer
+        p Integrating With HubSpot I: Foundations Practicum &mdash; Video Game Characters

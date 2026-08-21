@@ -1,0 +1,63 @@
+doctype html
+html(lang="en")
+  head
+    title= title
+    meta(name="viewport" content="width=device-width, initial-scale=1")
+    meta(name="description" content="Add a new Video Game Character to HubSpot")
+    link(rel="stylesheet" href="/css/style.css")
+    link(rel="preconnect" href="https://fonts.googleapis.com")
+    link(rel="preconnect" href="https://fonts.gstatic.com" crossorigin)
+    link(href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet")
+
+  body
+    .page-wrapper
+      header.site-header
+        .header-inner
+          .header-brand
+            span.header-icon 🎮
+            h1.header-title Video Game Characters
+          .header-subtitle HubSpot Custom Object Practicum
+
+      main.main-content
+        .form-section
+          .form-header
+            a.back-link(href="/") ← Return to the homepage
+            h2.form-title Add a New Character
+
+          form.character-form(method="POST" action="/update-cobj")
+            .form-group
+              label.form-label(for="name") Character Name *
+              input#name.form-input(
+                type="text"
+                name="name"
+                placeholder="e.g. Link"
+                required
+                autocomplete="off"
+              )
+
+            .form-group
+              label.form-label(for="game") Game *
+              input#game.form-input(
+                type="text"
+                name="game"
+                placeholder="e.g. The Legend of Zelda: Breath of the Wild"
+                required
+                autocomplete="off"
+              )
+
+            .form-group
+              label.form-label(for="special_ability") Special Ability *
+              input#special_ability.form-input(
+                type="text"
+                name="special_ability"
+                placeholder="e.g. Master Sword & Sheikah Slate"
+                required
+                autocomplete="off"
+              )
+
+            .form-actions
+              button.btn.btn-primary(type="submit") ✚ Create Character
+              a.btn.btn-secondary(href="/") Cancel
+
+      footer.site-footer
+        p Integrating With HubSpot I: Foundations Practicum &mdash; Video Game Characters
